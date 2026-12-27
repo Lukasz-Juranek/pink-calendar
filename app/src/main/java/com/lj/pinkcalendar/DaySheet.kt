@@ -72,6 +72,13 @@ fun DayEditor(d: LocalDate, c: Cycles, onDay: (LocalDate) -> Unit, onClose: () -
         Section(R.string.flow)
         Chips { Flow.entries.forEach { f -> Chip(stringResource(f.label), log.flow == f, cellColor(f)) { change { it.copy(flow = f.takeIf { _ -> it.flow != f }) } } } }
 
+        Section(R.string.symptoms)
+        Chips { Symptom.entries.forEach { s -> Chip("${s.emoji} ${stringResource(s.label)}", s in log.symptoms) { change { it.copy(symptoms = it.symptoms.toggle(s)) } } } }
+
+        Spacer(Modifier.height(14.dp))
+        Button(onClose, Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.done), fontSize = 16.sp) }
+
+        // Below the button: filled in less often.
         Section(R.string.love)
         Chips { Love.entries.forEach { v -> Chip(stringResource(v.label), log.love == v) { change { it.copy(love = v.takeIf { _ -> it.love != v }) } } } }
 
@@ -81,16 +88,11 @@ fun DayEditor(d: LocalDate, c: Cycles, onDay: (LocalDate) -> Unit, onClose: () -
             Mood.entries.forEach { m -> Face(m, m in log.moods) { change { it.copy(moods = it.moods.toggle(m)) } } }
         }
 
-        Section(R.string.symptoms)
-        Chips { Symptom.entries.forEach { s -> Chip("${s.emoji} ${stringResource(s.label)}", s in log.symptoms) { change { it.copy(symptoms = it.symptoms.toggle(s)) } } } }
-
         Section(R.string.note)
         OutlinedTextField(log.note, { t -> change { it.copy(note = t) } }, Modifier.fillMaxWidth(), minLines = 2,
             shape = RoundedCornerShape(14.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
         Spacer(Modifier.height(12.dp))
         NumberField(d, R.string.weight, "kg", log.weight, 1, 20.0..400.0, Modifier.fillMaxWidth()) { v -> change { it.copy(weight = v) } }
-        Spacer(Modifier.height(16.dp))
-        Button(onClose, Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.done), fontSize = 16.sp) }
     }
 }
 

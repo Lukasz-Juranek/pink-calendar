@@ -7,7 +7,8 @@ A period and cycle calendar for Android, in English and Polish (it follows the p
   The button in the middle marks the start or end of a period
 - **Calendar**: last, current and next month with cycle days and measured temperatures, a **Today** button, search and a
   legend (⋮). Older days are in the period history and search
-- **Any day**: temperature first, then period start and end, flow, intimacy, mood, symptoms, a note and weight.
+- **Any day**: temperature first, then period start and end, flow and symptoms; below **Done**: intimacy, mood,
+  a note and weight.
   Every tap is saved at once
 - **Overview**: temperature, usual, shortest and longest cycle, recent cycles, symptoms and weight
 - **Reminders**: period, fertile days and pill, optionally with discreet wording

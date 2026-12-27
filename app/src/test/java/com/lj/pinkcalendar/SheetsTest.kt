@@ -10,7 +10,7 @@ class SheetsTest : Screens() {
         sheet { DayEditor(today, Cycles(Store.data, today), {}, {}) }
         save("10-day")
         // The everyday things are on the first screen, without scrolling.
-        for (text in listOf("Temperatura", "Początek okresu", "Obfite", "Bez zabezpieczenia", "Objawy")) rule.onNodeWithText(text).assertIsDisplayed()
+        for (text in listOf("Temperatura", "Początek okresu", "Obfite", "Objawy", "Gotowe")) rule.onNodeWithText(text).assertIsDisplayed()
         rule.onNodeWithText("Skurcze", substring = true).performScrollTo().performClick()
         rule.onNodeWithContentDescription("Radość").performScrollTo().performClick()
         val log = Store.data.log(today)
