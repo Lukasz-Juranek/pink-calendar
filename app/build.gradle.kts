@@ -70,6 +70,8 @@ android {
             it.maxHeapSize = "768m"
             it.dependsOn(copyRobolectricImages)
             it.systemProperty("robolectric.offline", "true")
+            // Full causes in the log, which is all there is to read on CI.
+            it.testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL; events("failed") }
             it.systemProperty("robolectric.dependency.dir", robolectricDir.get().asFile.absolutePath)
         }
     }
