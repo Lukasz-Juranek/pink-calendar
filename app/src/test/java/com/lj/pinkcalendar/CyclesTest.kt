@@ -10,7 +10,7 @@ import java.time.LocalDateTime
 @RunWith(RobolectricTestRunner::class) // for org.json
 class CyclesTest {
     private fun d(s: String) = LocalDate.parse(s)
-    private val base = Data(settings = Settings(ready = true, cycleLength = 29, periodLength = 10, smart = false))
+    private val base = Data(settings = Settings(ready = true, cycleLength = 29, periodLength = 10))
 
     /** The cycle from the reference screenshots: 29 days from 29 November, period 10 days. */
     @Test fun screenshotCycle() {
@@ -38,11 +38,11 @@ class CyclesTest {
     }
 
     @Test fun learnsFromHistory() {
-        val smart = base.copy(settings = base.settings.copy(smart = true))
+        val data = base
             .startPeriod(d("2026-10-01")).endPeriod(d("2026-10-04"))
             .startPeriod(d("2026-10-31")).endPeriod(d("2026-11-05"))
             .startPeriod(d("2026-12-01"))
-        val c = Cycles(smart, d("2026-12-03"))
+        val c = Cycles(data, d("2026-12-03"))
         assertEquals(31, c.cycleLength) // 30 and 31
         assertEquals(5, c.periodLength) // 4 and 6
         assertEquals(listOf(4, 6), c.finished.map { it.bleeding })
@@ -68,16 +68,6 @@ class CyclesTest {
         val c = Cycles(data, d("2026-12-20"))
         assertEquals(d("2026-12-05"), c.periodEnd(c.periodAt(d("2026-12-03"))!!))
         assertTrue(c.finished.isEmpty()) // five days is not a cycle
-    }
-
-    @Test fun findsRepeatingSymptoms() {
-        var data = base.startPeriod(d("2026-10-01")).startPeriod(d("2026-10-29")).startPeriod(d("2026-11-26"))
-        data = data.withLog(d("2026-10-25"), DayLog(symptoms = setOf(Symptom.ACNE, Symptom.NAUSEA)))
-            .withLog(d("2026-10-26"), DayLog(symptoms = setOf(Symptom.ACNE)))
-            .withLog(d("2026-11-21"), DayLog(symptoms = setOf(Symptom.ACNE)))
-        val c = Cycles(data, d("2026-12-20"))
-        assertEquals(listOf(Symptom.ACNE), c.likely(25))
-        assertTrue(c.likely(10).isEmpty())
     }
 
     @Test fun jsonRoundTrip() {

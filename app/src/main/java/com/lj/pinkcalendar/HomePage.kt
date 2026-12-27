@@ -13,7 +13,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -40,12 +39,13 @@ fun HomePage(ui: Ui, c: Cycles) = Column {
         BellIcon(ui, c)
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(c.today.format("EEEE d MMM yyyy"), Modifier.padding(top = 18.dp, bottom = 8.dp), fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        CycleRing(c, { ui.day = it }, Modifier.widthIn(max = 420.dp).fillMaxWidth(.78f))
-        Text(status(c), Modifier.padding(horizontal = 24.dp, vertical = 10.dp), color = InkSoft, fontSize = 15.sp, textAlign = TextAlign.Center)
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 10.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(c.today.format("EEEE d MMM yyyy"), Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Temperature(Store.data.log(c.today).temperature) { ui.day = c.today }
+        }
+        CycleRing(c, { ui.day = it }, Modifier.widthIn(max = 420.dp).fillMaxWidth(.86f))
+        Text(status(c), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = InkSoft, fontSize = 15.sp, textAlign = TextAlign.Center)
         TodayCard(c) { ui.day = c.today }
-        Assistant(c)
-        Suggested(ui, c)
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -141,10 +141,23 @@ private fun Pill(text: String, onClick: () -> Unit) = Box(
         .clickable(onClick = onClick).padding(horizontal = 11.dp), Alignment.Center,
 ) { Text(text, fontSize = 14.sp) }
 
+/** Today's temperature; until it is measured, a filled button asking for it. Opens the day, where it is the first field. */
+@Composable
+private fun Temperature(value: Double?, onClick: () -> Unit) {
+    val p = LocalPalette.current
+    Box(
+        Modifier.heightIn(min = 40.dp).clip(CircleShape).background(if (value == null) p.accent else p.head)
+            .border(1.5.dp, p.accent, CircleShape).clickable(onClick = onClick).padding(horizontal = 14.dp), Alignment.Center,
+    ) {
+        Text(value?.let { "🌡️ ${it.show(2)} °C" } ?: ("+ " + stringResource(R.string.temperature)),
+            color = if (value == null) Color.White else Ink, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+    }
+}
+
 @Composable
 private fun TodayCard(c: Cycles, onEdit: () -> Unit) {
     val p = LocalPalette.current
-    val log = Store.data.log(c.today)
+    val log = Store.data.log(c.today).copy(temperature = null) // shown at the top
     Row(
         Modifier.padding(horizontal = 6.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(p.head)
             .clickable(onClick = onEdit).padding(horizontal = 10.dp, vertical = 8.dp),
@@ -183,68 +196,4 @@ fun summary(log: DayLog): String {
         log.weight?.let { add("${it.show(1)} kg") }
         if (log.note.isNotBlank()) add(log.note.trim())
     }.joinToString(" · ")
-}
-
-@Composable
-private fun Assistant(c: Cycles) {
-    val on = Store.data.settings.smart
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.assistant), Modifier.weight(1f), fontSize = 17.sp)
-        Switch(on, { v -> Store.settings { it.copy(smart = v) } })
-    }
-    if (!on) return
-    val info = c.info(c.today)
-    val lines = buildList {
-        if (c.stale || info.cycleDay == null) add(stringResource(R.string.tip_start)) else {
-            add(stringResource(tip(info, c)))
-            val likely = c.likely(info.cycleDay).map { "${it.emoji} ${stringResource(it.label)}" }
-            if (likely.isNotEmpty()) add(stringResource(R.string.tip_likely, likely.joinToString(", ")))
-            if (c.finished.isNotEmpty()) add(pluralStringResource(R.plurals.tip_learned, c.finished.size, c.finished.size, c.cycleLength))
-        }
-    }
-    Column(
-        Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFFF1ECF7)).padding(14.dp), Arrangement.spacedBy(8.dp),
-    ) { lines.forEach { Text(it, fontSize = 15.sp, lineHeight = 21.sp) } }
-}
-
-private fun tip(i: DayInfo, c: Cycles): Int = when {
-    i.kind == Kind.PERIOD -> R.string.tip_period
-    i.kind == Kind.OVULATION -> R.string.tip_ovulation
-    i.kind == Kind.FERTILE -> R.string.tip_fertile
-    c.lateBy > 0 -> R.string.tip_late
-    c.today < c.ovulation -> R.string.tip_follicular
-    c.daysLeft!! <= 5 -> R.string.tip_pms
-    else -> R.string.tip_luteal
-}
-
-/** Articles that fit the current part of the cycle. */
-@Composable
-private fun Suggested(ui: Ui, c: Cycles) {
-    val articles = articles()
-    val info = c.info(c.today)
-    val ids = when {
-        c.stale || c.lateBy > 0 -> listOf("irregular", "doctor")
-        info.kind == Kind.PERIOD -> listOf("cramps", "hygiene", "doctor")
-        info.kind == Kind.FERTILE || info.kind == Kind.OVULATION -> listOf("fertile", "temperature")
-        info.kind == Kind.LOW && c.today > c.ovulation -> listOf("pms", "phases")
-        else -> listOf("phases", "fertile")
-    }
-    Column(
-        Modifier.padding(horizontal = 10.dp, vertical = 14.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
-            .background(Brush.horizontalGradient(listOf(Color(0xFFE6F1F4), BannerEnd))).padding(vertical = 10.dp),
-    ) {
-        Text("📖  " + stringResource(R.string.suggested), Modifier.padding(horizontal = 14.dp, vertical = 4.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        ids.forEach { id ->
-            val i = articles.indexOfFirst { it.id == id }
-            if (i >= 0) Row(
-                Modifier.fillMaxWidth().clickable { ui.article = i; ui.tab = Tab.ARTICLES }.heightIn(min = 48.dp).padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(articles[i].emoji, fontSize = 20.sp)
-                Text(articles[i].title, Modifier.weight(1f).padding(horizontal = 12.dp), fontSize = 15.sp)
-                Glyph(Glyphs.Forward, null, Modifier.size(16.dp))
-            }
-        }
-    }
 }

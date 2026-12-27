@@ -4,9 +4,7 @@
     <string name="tab_home">Start</string>
     <string name="tab_calendar">Kalendarz</string>
     <string name="tab_overview">Przegląd</string>
-    <string name="tab_articles">Artykuły</string>
     <string name="tab_settings">Ustawienia</string>
-    <string name="back">Wstecz</string>
     <string name="previous">Poprzedni</string>
     <string name="next">Następny</string>
     <string name="more">Więcej</string>
@@ -20,7 +18,7 @@
     <string name="notices">Powiadomienia</string>
     <string name="search">Szukaj</string>
     <string name="legend">Co oznaczają symbole</string>
-    <string name="go_today">Przejdź do dzisiaj</string>
+    <string name="go_today">Dziś</string>
     <string name="edit_day">Edytuj ten dzień</string>
     <string name="ring_hint">Pierścień cyklu. Dotknij dnia, aby go otworzyć.</string>
     <string name="cycle_day">Dzień cyklu</string>
@@ -32,6 +30,7 @@
     <string name="no_period_yet">Nie ma jeszcze żadnego okresu. Zaznacz pierwszy dzień ostatniego, aby zobaczyć prognozy.</string>
     <string name="stale">Od dawna nie zapisano okresu. Zaznacz ostatni, aby znów zobaczyć prognozy.</string>
     <string name="chance">Prawdopodobieństwo zajścia w ciążę: %1$s</string>
+    <string name="chance_short">prawdop. ciąży: %1$s</string>
     <string name="chance_low">niskie</string>
     <string name="chance_medium">średnie</string>
     <string name="chance_high">wysokie</string>
@@ -40,7 +39,8 @@
     <string name="kind_fertile">Dzień płodny</string>
     <string name="kind_ovulation">Przewidywana owulacja</string>
     <string name="kind_low">Zwykły dzień</string>
-    <string name="legend_note">Zapisane informacje</string>
+    <string name="legend_note">Nastrój, objaw, waga lub notatka</string>
+    <string name="legend_temperature">Zmierzona temperatura</string>
     <string name="legend_number">Dzień cyklu</string>
     <string name="flow">Krwawienie</string>
     <string name="flow_light">Lekkie</string>
@@ -69,23 +69,10 @@
     <string name="sym_insomnia">Zły sen</string>
     <string name="sym_dizziness">Zawroty głowy</string>
     <string name="sym_discharge">Wydzielina</string>
-    <string name="measurements">Pomiary</string>
     <string name="temperature">Temperatura</string>
     <string name="weight">Waga</string>
     <string name="note">Notatka</string>
     <string name="future_day">Ten dzień jest dopiero przed Tobą, więc nie ma jeszcze czego zapisać.</string>
-    <string name="assistant">Inteligentny asystent</string>
-    <string name="assistant_about">Uczy się z zapisanych cykli i codziennie coś podpowiada. Działa tylko na tym telefonie.</string>
-    <string name="suggested">Sugerowane artykuły</string>
-    <string name="tip_start">Zaznacz pierwszy dzień okresu, a zacznę przewidywać, co będzie dalej.</string>
-    <string name="tip_period">Dziś bez pośpiechu. Ciepło na brzuch i spokojny spacer często łagodzą skurcze.</string>
-    <string name="tip_follicular">Po okresie wiele osób czuje przypływ energii. To dobry czas na odkładane sprawy.</string>
-    <string name="tip_fertile">To prawdopodobnie Twoje dni płodne. Teraz najłatwiej o ciążę.</string>
-    <string name="tip_ovulation">Na dziś przypada przewidywana owulacja. Krótki ból po jednej stronie brzucha bywa normalny.</string>
-    <string name="tip_luteal">Druga połowa cyklu jest zwykle spokojniejsza. Regularne posiłki i sen pomagają utrzymać dobry nastrój.</string>
-    <string name="tip_pms">Okres już blisko. Zmęczenie, wzdęcia i gorszy nastrój są teraz częste. Spakuj, co potrzebne.</string>
-    <string name="tip_late">Kilka dni spóźnienia zdarza się wielu osobom, np. po stresie, chorobie lub podróży. Jeśli ciąża jest możliwa, zrób test.</string>
-    <string name="tip_likely">W okolicach tego dnia często pojawiały się: %1$s.</string>
     <string name="notice_today">Dziś spodziewany jest okres</string>
     <string name="notice_fertile">Dni płodne: teraz łatwiej o ciążę</string>
     <string name="notice_ovulation">Na dziś przypada przewidywana owulacja</string>
@@ -107,11 +94,10 @@
     <string name="temperature_90">Temperatura, ostatnie 90 dni</string>
     <string name="weight_90">Waga, ostatnie 90 dni</string>
     <string name="trend_empty">Zapisz co najmniej dwa pomiary, aby zobaczyć wykres.</string>
-    <string name="article_note">Informacje ogólne, nie porada medyczna.</string>
     <string name="my_cycle">Mój cykl</string>
     <string name="cycle_length">Długość cyklu</string>
     <string name="period_length">Długość okresu</string>
-    <string name="lengths_learned">Asystent korzysta teraz z Twoich zapisów: cykl %1$d, okres %2$d. Wyłącz go, aby używać wartości powyżej.</string>
+    <string name="lengths_learned">Prognozy opierają się teraz na Twoich zapisach: cykl %1$d, okres %2$d.</string>
     <string name="reminders">Przypomnienia</string>
     <string name="remind_period">Okres</string>
     <string name="remind_period_about">3 dni przed, w dniu okresu i gdy się spóźnia</string>
@@ -181,11 +167,5 @@
         <item quantity="few">Okres spóźnia się %d dni</item>
         <item quantity="many">Okres spóźnia się %d dni</item>
         <item quantity="other">Okres spóźnia się %d dnia</item>
-    </plurals>
-    <plurals name="tip_learned">
-        <item quantity="one">Na podstawie %1$d zapisanego cyklu: trwa on około %2$d dni.</item>
-        <item quantity="few">Na podstawie %1$d zapisanych cykli: trwają one około %2$d dni.</item>
-        <item quantity="many">Na podstawie %1$d zapisanych cykli: trwają one około %2$d dni.</item>
-        <item quantity="other">Na podstawie %1$d zapisanych cykli: trwają one około %2$d dni.</item>
     </plurals>
 </resources>

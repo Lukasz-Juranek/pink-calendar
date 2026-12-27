@@ -9,8 +9,10 @@ class SheetsTest : Screens() {
     @Test fun dayEditorSavesTaps() {
         sheet { DayEditor(today, Cycles(Store.data, today), {}, {}) }
         save("10-day")
+        // The everyday things are on the first screen, without scrolling.
+        for (text in listOf("Temperatura", "Początek okresu", "Obfite", "Bez zabezpieczenia", "Objawy")) rule.onNodeWithText(text).assertIsDisplayed()
         rule.onNodeWithText("Skurcze", substring = true).performScrollTo().performClick()
-        rule.onNodeWithText("Radość", substring = true).performScrollTo().performClick()
+        rule.onNodeWithContentDescription("Radość").performScrollTo().performClick()
         val log = Store.data.log(today)
         assertEquals(setOf(Symptom.CRAMPS), log.symptoms)
         assertEquals(setOf(Mood.HAPPY), log.moods)
@@ -19,6 +21,19 @@ class SheetsTest : Screens() {
         rule.onNodeWithText("Skurcze", substring = true).performScrollTo().performClick()
         assertTrue(Store.data.log(today).symptoms.isEmpty())
         save("11-day-end")
+    }
+
+    @Test fun temperatureStepsFromTheLastValue() {
+        Store.update { it.withLog(today, DayLog()) }
+        val last = Store.data.log(today.minusDays(1)).temperature!!
+        sheet { DayEditor(today, Cycles(Store.data, today), {}, {}) }
+        rule.onNodeWithContentDescription("Więcej").performClick()
+        assertEquals(last, Store.data.log(today).temperature!!, 1e-9)
+        rule.onNodeWithContentDescription("Więcej").performClick()
+        assertEquals(last + .05, Store.data.log(today).temperature!!, 1e-9)
+        rule.onNodeWithText((last + .05).show(2)).assertIsDisplayed()
+        rule.onNodeWithText("Temperatura").performTextReplacement("36,6")
+        assertEquals(36.6, Store.data.log(today).temperature!!, 0.0)
     }
 
     @Test fun futureDayIsReadOnly() {

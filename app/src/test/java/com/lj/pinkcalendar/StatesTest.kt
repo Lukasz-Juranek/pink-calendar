@@ -29,6 +29,7 @@ class StatesTest : Screens() {
         show { App(ui, Actions()) }
         rule.onNodeWithText("Okres spóźnia się", substring = true).assertIsDisplayed()
         rule.onNodeWithText("35").assertIsDisplayed()
+        rule.onNodeWithText("+ Temperatura").assertIsDisplayed()
         save("23-late")
     }
 

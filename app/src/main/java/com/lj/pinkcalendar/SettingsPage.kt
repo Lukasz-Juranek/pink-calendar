@@ -37,11 +37,10 @@ fun SettingsPage(c: Cycles, actions: Actions) = Column {
     TopBar(stringResource(R.string.tab_settings))
     Column(Modifier.fillMaxSize().floral(LocalPalette.current).verticalScroll(rememberScrollState()).padding(10.dp), Arrangement.spacedBy(10.dp)) {
         Group(R.string.my_cycle) {
-            Toggle(R.string.assistant, R.string.assistant_about, s.smart) { v -> Store.settings { it.copy(smart = v) } }
-            // With the assistant on and enough history these two are only a starting point.
+            // Only a starting point: recorded cycles take over.
             Stepper(R.string.cycle_length, s.cycleLength, CYCLE_RANGE) { v -> Store.settings { it.copy(cycleLength = v) } }
             Stepper(R.string.period_length, s.periodLength, PERIOD_RANGE) { v -> Store.settings { it.copy(periodLength = v) } }
-            if (s.smart && c.finished.isNotEmpty()) Hint(stringResource(R.string.lengths_learned, c.cycleLength, c.periodLength))
+            if (c.finished.isNotEmpty()) Hint(stringResource(R.string.lengths_learned, c.cycleLength, c.periodLength))
         }
         Group(R.string.reminders) {
             Toggle(R.string.remind_period, R.string.remind_period_about, s.remindPeriod) { v -> remind { it.copy(remindPeriod = v) }; turnOn(v) }

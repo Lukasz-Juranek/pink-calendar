@@ -5,12 +5,11 @@ A period and cycle calendar for Android, in English and Polish (it follows the p
 - **Home**: the cycle as a ring of days. Red dots are the period, petals are fertile and ordinary days, the flower is
   estimated ovulation and striped dots are the next expected period. Tap a day to open it.
   The button in the middle marks the start or end of a period
-- **Calendar**: scrolling months with cycle days, plus a year view (tap the year), search and a legend (⋮)
-- **Any day**: period start and end, flow, intimacy, mood, symptoms, temperature, weight and a note. Every tap is saved at once
-- **Overview**: usual, shortest and longest cycle, recent cycles, symptoms, temperature and weight
-- **Articles**: eight short ones; Home suggests those that fit the current day
-- **Smart assistant**: learns cycle and period length from the last six records, shows a daily hint and points out
-  symptoms that come back around the same day. Simple arithmetic on the phone, no AI service
+- **Calendar**: last, current and next month with cycle days and measured temperatures, a **Today** button, search and a
+  legend (⋮). Older days are in the period history and search
+- **Any day**: temperature first, then period start and end, flow, intimacy, mood, symptoms, a note and weight.
+  Every tap is saved at once
+- **Overview**: temperature, usual, shortest and longest cycle, recent cycles, symptoms and weight
 - **Reminders**: period, fertile days and pill, optionally with discreet wording
 - Four colour themes, app lock (fingerprint, face or phone PIN), save to and load from a file
 
@@ -21,7 +20,8 @@ cloud backups. A copy saved from Settings is **not encrypted**.
 
 ## How estimates work
 
-All of it is in `Cycles.kt`. The next period is the last start plus the cycle length. Ovulation is 14 days before
+All of it is in `Cycles.kt`. The next period is the last start plus the cycle length, which
+is the average of the last six recorded cycles (the length from Settings until there are any). Ovulation is 14 days before
 the next period, and fertile days run from 5 days before it to 1 day after. When a period is late, the expected start
 moves along with today. These are averages: not contraception and not a diagnosis.
 
@@ -47,4 +47,8 @@ Without the `SIGNING_*` variables the APK is signed with the debug key, which An
 a Releases build. To sign locally, set `SIGNING_STORE_FILE` to `keystore/release.p12` and `SIGNING_PASSWORD` to the
 contents of `keystore/password.txt`.
 
-Texts are in `res/values*/strings.xml`, articles in `res/raw*/articles.json`.
+Texts are in `res/values*/strings.xml`.
+
+## Licence
+
+[MIT](LICENSE)

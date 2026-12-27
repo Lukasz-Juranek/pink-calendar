@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.Instant
@@ -140,8 +141,9 @@ fun Legend() {
         LegendLine(label) { Marker(kind, Modifier.size(24.dp)) }
     }
     LegendLine(R.string.love) { Canvas(Modifier.size(24.dp)) { heart(center, size.width * .8f) } }
+    LegendLine(R.string.legend_temperature) { FixedText { Text(36.6.show(1), Modifier.width(24.dp).background(TemperatureYellow, RoundedCornerShape(5.dp)), textAlign = TextAlign.Center, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false) } }
     LegendLine(R.string.legend_note) { Canvas(Modifier.size(24.dp)) { drawCircle(Color(0xFF3F7FBF), size.width * .16f) } }
-    LegendLine(R.string.legend_number) { Text("12", Modifier.width(24.dp), color = CycleDayInk, fontSize = 13.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+    LegendLine(R.string.legend_number) { Text("12", Modifier.width(24.dp), color = CycleDayInk, fontSize = 13.sp, textAlign = TextAlign.Center) }
     Text(stringResource(R.string.disclaimer), Modifier.padding(top = 14.dp), color = InkSoft, fontSize = 14.sp, lineHeight = 20.sp)
 }
 

@@ -42,7 +42,7 @@ abstract class Screens {
         log("2026-11-30", DayLog(flow = Flow.HEAVY, symptoms = setOf(Symptom.CRAMPS, Symptom.BACKACHE)))
         log("2026-10-29", DayLog(symptoms = setOf(Symptom.CRAMPS, Symptom.ACNE)))
         log("2026-11-27", DayLog(symptoms = setOf(Symptom.CRAMPS), note = "kino z Anią"))
-        for (i in 0..24L) today.minusDays(24 - i).let { d ->
+        for (i in 0..24L) if (i % 7 != 4L && i != 16L) today.minusDays(24 - i).let { d ->
             data = data.withLog(d, data.log(d).copy(temperature = (if (i < 13) 36.4 else 36.75) + listOf(0.0, .08, -.05, .03)[(i % 4).toInt()]))
         }
         return data

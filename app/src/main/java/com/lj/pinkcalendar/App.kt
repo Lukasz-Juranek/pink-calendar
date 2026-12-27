@@ -35,7 +35,7 @@ import java.util.Locale
 
 enum class Tab(val label: Int, val icon: ImageVector) {
     HOME(R.string.tab_home, Glyphs.Home), CALENDAR(R.string.tab_calendar, Glyphs.Calendar),
-    OVERVIEW(R.string.tab_overview, Glyphs.Chart), ARTICLES(R.string.tab_articles, Glyphs.Article),
+    OVERVIEW(R.string.tab_overview, Glyphs.Chart),
     SETTINGS(R.string.tab_settings, Glyphs.Settings)
 }
 
@@ -51,8 +51,6 @@ class Ui : ViewModel() {
     var tab by mutableStateOf(Tab.HOME)
     var day by mutableStateOf<LocalDate?>(null) // open day sheet
     var panel by mutableStateOf<Panel?>(null)
-    var article by mutableStateOf<Int?>(null)
-    var year by mutableStateOf<Int?>(null) // open year view
     var unlocked by mutableStateOf(false)
     var months: LazyListState? = null
 }
@@ -89,8 +87,6 @@ class Actions(
 @Composable
 private fun Main(ui: Ui, cycles: Cycles, actions: Actions) {
     BackHandler(ui.tab != Tab.HOME) { ui.tab = Tab.HOME }
-    BackHandler(ui.year != null && ui.tab == Tab.CALENDAR) { ui.year = null }
-    BackHandler(ui.article != null && ui.tab == Tab.ARTICLES) { ui.article = null }
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
         StatusBand()
@@ -99,7 +95,6 @@ private fun Main(ui: Ui, cycles: Cycles, actions: Actions) {
                 Tab.HOME -> HomePage(ui, cycles)
                 Tab.CALENDAR -> CalendarPage(ui, cycles)
                 Tab.OVERVIEW -> OverviewPage(ui, cycles)
-                Tab.ARTICLES -> ArticlesPage(ui)
                 Tab.SETTINGS -> SettingsPage(cycles, actions)
             }
         }
@@ -120,11 +115,7 @@ private fun BottomBar(ui: Ui) = FixedText {
             val on = t == ui.tab
             val color = if (on) p.accent else Ink
             Column(
-                Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Tab) {
-                    // Tapping the open tab again goes back to its first screen.
-                    if (on) { ui.article = null; ui.year = null }
-                    ui.tab = t
-                },
+                Modifier.weight(1f).fillMaxHeight().clickable(role = Role.Tab) { ui.tab = t },
                 Arrangement.Center, Alignment.CenterHorizontally,
             ) {
                 Glyph(t.icon, null, Modifier.size(26.dp), color)
@@ -137,19 +128,11 @@ private fun BottomBar(ui: Ui) = FixedText {
 
 /** The light bar on top of each page. */
 @Composable
-fun TopBar(title: String, onBack: (() -> Unit)? = null, below: @Composable () -> Unit = {}, icons: @Composable RowScope.() -> Unit = {}) {
+fun TopBar(title: String, below: @Composable () -> Unit = {}, icons: @Composable RowScope.() -> Unit = {}) {
     // Above the page, so its shadow shows.
     Column(Modifier.zIndex(1f).fillMaxWidth().shadow(4.dp).background(LocalPalette.current.head)) {
-        Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            val back = stringResource(R.string.back)
-            Row(
-                Modifier.weight(1f).then(if (onBack != null) Modifier.clip(CircleShape)
-                    .clickable(role = Role.Button, onClickLabel = back, onClick = onBack) else Modifier.padding(start = 14.dp)).heightIn(min = 48.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (onBack != null) Glyph(Glyphs.Back, back, Modifier.padding(horizontal = 8.dp).size(28.dp))
-                Text(title, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+        Row(Modifier.fillMaxWidth().height(60.dp).padding(start = 18.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(title, Modifier.weight(1f), fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             icons()
         }
         below()

@@ -4,9 +4,7 @@
     <string name="tab_home">Home</string>
     <string name="tab_calendar">Calendar</string>
     <string name="tab_overview">Overview</string>
-    <string name="tab_articles">Articles</string>
     <string name="tab_settings">Settings</string>
-    <string name="back">Back</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="more">More</string>
@@ -20,7 +18,7 @@
     <string name="notices">Notices</string>
     <string name="search">Search</string>
     <string name="legend">What the marks mean</string>
-    <string name="go_today">Go to today</string>
+    <string name="go_today">Today</string>
     <string name="edit_day">Edit this day</string>
     <string name="ring_hint">Cycle ring. Tap a day to open it.</string>
     <string name="cycle_day">Cycle day</string>
@@ -32,6 +30,7 @@
     <string name="no_period_yet">No period recorded yet. Mark the first day of your last one to see estimates.</string>
     <string name="stale">No period recorded for a long time. Mark the last one to see estimates again.</string>
     <string name="chance">Chance of pregnancy: %1$s</string>
+    <string name="chance_short">chance of pregnancy: %1$s</string>
     <string name="chance_low">low</string>
     <string name="chance_medium">medium</string>
     <string name="chance_high">high</string>
@@ -40,7 +39,8 @@
     <string name="kind_fertile">Fertile day</string>
     <string name="kind_ovulation">Estimated ovulation</string>
     <string name="kind_low">Ordinary day</string>
-    <string name="legend_note">Something written down</string>
+    <string name="legend_note">Mood, symptom, weight or note</string>
+    <string name="legend_temperature">Measured temperature</string>
     <string name="legend_number">Day of the cycle</string>
     <string name="flow">Flow</string>
     <string name="flow_light">Light</string>
@@ -69,23 +69,10 @@
     <string name="sym_insomnia">Poor sleep</string>
     <string name="sym_dizziness">Dizziness</string>
     <string name="sym_discharge">Discharge</string>
-    <string name="measurements">Measurements</string>
     <string name="temperature">Temperature</string>
     <string name="weight">Weight</string>
     <string name="note">Note</string>
     <string name="future_day">This day is still ahead, so there is nothing to write down yet.</string>
-    <string name="assistant">Smart assistant</string>
-    <string name="assistant_about">Learns from your recorded cycles and shows a daily hint. Works on this phone only.</string>
-    <string name="suggested">Suggested articles</string>
-    <string name="tip_start">Mark the first day of your period and I will start estimating what comes next.</string>
-    <string name="tip_period">Take it easy today. Warmth on the belly and a gentle walk often ease cramps.</string>
-    <string name="tip_follicular">After a period many people feel their energy rise. A good time for things you have been putting off.</string>
-    <string name="tip_fertile">These are probably your fertile days. Pregnancy is most likely around now.</string>
-    <string name="tip_ovulation">Ovulation is estimated for today. A brief ache on one side of the belly can be normal.</string>
-    <string name="tip_luteal">The second half of the cycle is usually calmer. Regular meals and sleep help keep your mood steady.</string>
-    <string name="tip_pms">Your period is close. Tiredness, bloating or a lower mood are common now. Pack what you need.</string>
-    <string name="tip_late">A few days of delay happen to many people, for example after stress, illness or travel. If pregnancy is possible, take a test.</string>
-    <string name="tip_likely">Around this day you have often noted: %1$s.</string>
     <string name="notice_today">Your period is expected today</string>
     <string name="notice_fertile">Fertile days: pregnancy is more likely now</string>
     <string name="notice_ovulation">Ovulation is estimated for today</string>
@@ -107,11 +94,10 @@
     <string name="temperature_90">Temperature, last 90 days</string>
     <string name="weight_90">Weight, last 90 days</string>
     <string name="trend_empty">Write down at least two measurements to see a chart.</string>
-    <string name="article_note">General information, not medical advice.</string>
     <string name="my_cycle">My cycle</string>
     <string name="cycle_length">Cycle length</string>
     <string name="period_length">Period length</string>
-    <string name="lengths_learned">The assistant now uses lengths from your records: cycle %1$d, period %2$d. Turn it off to use the values above.</string>
+    <string name="lengths_learned">Estimates now follow your records: cycle %1$d, period %2$d.</string>
     <string name="reminders">Reminders</string>
     <string name="remind_period">Period</string>
     <string name="remind_period_about">3 days before, on the day, and when it is late</string>
@@ -171,9 +157,5 @@
     <plurals name="notice_late">
         <item quantity="one">Your period is %d day late</item>
         <item quantity="other">Your period is %d days late</item>
-    </plurals>
-    <plurals name="tip_learned">
-        <item quantity="one">Based on %1$d recorded cycle, yours lasts about %2$d days.</item>
-        <item quantity="other">Based on %1$d recorded cycles, yours last about %2$d days.</item>
     </plurals>
 </resources>

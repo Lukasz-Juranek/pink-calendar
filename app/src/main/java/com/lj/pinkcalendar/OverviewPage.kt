@@ -41,6 +41,10 @@ fun OverviewPage(ui: Ui, c: Cycles) = Column {
     }
     Column(Modifier.fillMaxSize().floral(LocalPalette.current).verticalScroll(rememberScrollState()).padding(10.dp), Arrangement.spacedBy(10.dp)) {
         val done = c.finished
+        val logs = Store.data.logs
+        val since = c.today.minusDays(90)
+        fun series(value: (DayLog) -> Double?) = logs.filterKeys { it > since && it <= c.today }.toSortedMap().mapNotNull { (d, l) -> value(l)?.let { d to it } }
+        Card(R.string.temperature_90) { Trend(series { it.temperature }, "°C", 2, .5) }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Tile(R.string.avg_cycle, "${c.cycleLength}", Modifier.weight(1f))
             Tile(R.string.avg_period, "${c.periodLength}", Modifier.weight(1f))
@@ -51,14 +55,10 @@ fun OverviewPage(ui: Ui, c: Cycles) = Column {
         }
         Card(R.string.cycles) { if (done.isEmpty()) Empty(R.string.cycles_empty) else CycleBars(done.takeLast(12).asReversed()) }
 
-        val logs = Store.data.logs
-        val since = c.today.minusDays(90)
         val symptoms = logs.filterKeys { it > since }.values.flatMap { it.symptoms }.groupingBy { it }.eachCount()
             .entries.sortedByDescending { it.value }.take(6)
         Card(R.string.symptoms_90) { if (symptoms.isEmpty()) Empty(R.string.symptoms_empty) else SymptomBars(symptoms.map { it.key to it.value }) }
 
-        fun series(value: (DayLog) -> Double?) = logs.filterKeys { it > since && it <= c.today }.toSortedMap().mapNotNull { (d, l) -> value(l)?.let { d to it } }
-        Card(R.string.temperature_90) { Trend(series { it.temperature }, "°C", 2, .5) }
         Card(R.string.weight_90) { Trend(series { it.weight }, "kg", 1, 2.0) }
     }
 }
@@ -168,6 +168,8 @@ private fun Trend(points: List<Pair<LocalDate, Double>>, unit: String, decimals:
             val at = Offset(x(date, size.width, pad), y(value))
             drawLine(Color(0xFFB9AFB6), Offset(at.x, 0f), Offset(at.x, size.height), 1.dp.toPx())
             drawPath(line, ChartRed, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            // A dot on every measured day; the line alone would hide the gaps.
+            points.forEach { (d, v) -> drawCircle(ChartRed, 2.5.dp.toPx(), Offset(x(d, size.width, pad), y(v))) }
             drawCircle(Color.White, 6.dp.toPx(), at)
             drawCircle(ChartRed, 4.dp.toPx(), at)
         }

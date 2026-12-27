@@ -2,7 +2,6 @@ package com.lj.pinkcalendar
 
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
-import kotlin.math.abs
 import kotlin.math.roundToInt
 
 enum class Kind { NONE, PERIOD, PREDICTED, FERTILE, OVULATION, LOW }
@@ -26,13 +25,14 @@ class Cycles(private val data: Data, val today: LocalDate) {
         CycleStat(a.start, days(a.start, b.start), 0)
     }.filter { it.length in 15..60 }.map { it.copy(bleeding = days(it.start, periodEnd(periods.first { p -> p.start == it.start })) + 1) }
 
+    /** Learned from the last records; the setting counts only until there are some. */
     val cycleLength: Int
-        get() = if (data.settings.smart && finished.isNotEmpty())
+        get() = if (finished.isNotEmpty())
             finished.takeLast(RECENT).map { it.length }.average().roundToInt() else data.settings.cycleLength
 
     val periodLength: Int
         get() = recordedLengths.let {
-            if (data.settings.smart && it.isNotEmpty()) it.takeLast(RECENT).average().roundToInt() else data.settings.periodLength
+            if (it.isNotEmpty()) it.takeLast(RECENT).average().roundToInt() else data.settings.periodLength
         }
 
     private val recordedLengths get() = periods.mapNotNull { p -> p.end?.let { days(p.start, it) + 1 } }
@@ -98,20 +98,6 @@ class Cycles(private val data: Data, val today: LocalDate) {
         in -3..0 -> Chance.HIGH
         in -7..3 -> Chance.MEDIUM // the estimate can easily be off by a few days
         else -> Chance.LOW
-    }
-
-    /** What was often noted around this cycle day (±2) in at least two earlier cycles. */
-    fun likely(cycleDay: Int): List<Symptom> {
-        val current = last?.start ?: return emptyList()
-        return data.logs.entries.asSequence()
-            .filter { it.key < current }
-            .mapNotNull { (d, log) ->
-                val start = periods.lastOrNull { it.start <= d }?.start ?: return@mapNotNull null
-                if (abs(days(start, d) + 1 - cycleDay) <= 2) start to log.symptoms else null
-            }
-            .flatMap { (start, symptoms) -> symptoms.map { it to start } }
-            .distinct().groupBy({ it.first }, { it.second })
-            .filterValues { it.size >= 2 }.entries.sortedByDescending { it.value.size }.map { it.key }.take(3)
     }
 
     companion object {

@@ -47,7 +47,6 @@ data class Settings(
     val ready: Boolean = false,
     val cycleLength: Int = 28,
     val periodLength: Int = 5,
-    val smart: Boolean = true,
     val palette: Int = 0,
     val lock: Boolean = false,
     val discreet: Boolean = true,
@@ -148,7 +147,7 @@ private fun dayLog(o: JSONObject): DayLog {
 }
 
 private fun Settings.json() = JSONObject()
-    .put("ready", ready).put("cycleLength", cycleLength).put("periodLength", periodLength).put("smart", smart)
+    .put("ready", ready).put("cycleLength", cycleLength).put("periodLength", periodLength)
     .put("palette", palette).put("lock", lock).put("discreet", discreet).put("remindPeriod", remindPeriod)
     .put("remindFertile", remindFertile).put("remindAt", remindAt).put("remindPill", remindPill).put("pillAt", pillAt)
 
@@ -157,7 +156,6 @@ private fun settings(o: JSONObject) = Settings().run {
         ready = o.optBoolean("ready", ready),
         cycleLength = o.optInt("cycleLength", cycleLength).coerceIn(CYCLE_RANGE),
         periodLength = o.optInt("periodLength", periodLength).coerceIn(PERIOD_RANGE),
-        smart = o.optBoolean("smart", smart),
         palette = o.optInt("palette", palette),
         lock = o.optBoolean("lock", lock),
         discreet = o.optBoolean("discreet", discreet),

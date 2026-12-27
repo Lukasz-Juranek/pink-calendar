@@ -13,12 +13,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
@@ -50,21 +52,19 @@ fun DayEditor(d: LocalDate, c: Cycles, onDay: (LocalDate) -> Unit, onClose: () -
             }
             IconButton({ onDay(d.plusDays(1)) }) { Glyph(Glyphs.Forward, stringResource(R.string.next), Modifier.size(24.dp)) }
         }
-        if (info.kind != Kind.NONE) Row(
-            Modifier.padding(vertical = 10.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(LocalPalette.current.head).padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Marker(info.kind, Modifier.size(28.dp))
-            Column(Modifier.padding(start = 12.dp)) {
-                Text(stringResource(kindLabel(info.kind) ?: R.string.kind_low), fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                Text(stringResource(R.string.chance, stringResource(info.chance.label)), color = InkSoft, fontSize = 14.sp)
-            }
+        if (info.kind != Kind.NONE) Row(Modifier.fillMaxWidth().padding(top = 4.dp), Arrangement.Center, Alignment.CenterVertically) {
+            Marker(info.kind, Modifier.size(18.dp))
+            Text(stringResource(kindLabel(info.kind) ?: R.string.kind_low), Modifier.padding(start = 6.dp), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Text(" · " + stringResource(R.string.chance_short, stringResource(info.chance.label)), color = InkSoft, fontSize = 14.sp)
         }
 
         if (d > c.today) {
             Text(stringResource(R.string.future_day), Modifier.padding(vertical = 12.dp), color = InkSoft, fontSize = 15.sp)
             return@Column
         }
+
+        // Most used first, so a usual day needs no scrolling.
+        TemperatureField(d, log.temperature) { v -> change { it.copy(temperature = v) } }
 
         Section(R.string.kind_period)
         PeriodButtons(d, c)
@@ -73,23 +73,22 @@ fun DayEditor(d: LocalDate, c: Cycles, onDay: (LocalDate) -> Unit, onClose: () -
         Chips { Flow.entries.forEach { f -> Chip(stringResource(f.label), log.flow == f, cellColor(f)) { change { it.copy(flow = f.takeIf { _ -> it.flow != f }) } } } }
 
         Section(R.string.love)
-        Chips { Love.entries.forEach { v -> Chip("💗 " + stringResource(v.label), log.love == v) { change { it.copy(love = v.takeIf { _ -> it.love != v }) } } } }
+        Chips { Love.entries.forEach { v -> Chip(stringResource(v.label), log.love == v) { change { it.copy(love = v.takeIf { _ -> it.love != v }) } } } }
 
-        Section(R.string.mood)
-        Chips { Mood.entries.forEach { m -> Chip("${m.emoji} ${stringResource(m.label)}", m in log.moods) { change { it.copy(moods = it.moods.toggle(m)) } } } }
+        val moods = log.moods.map { stringResource(it.label) }
+        Section(R.string.mood, moods.joinToString(", "))
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+            Mood.entries.forEach { m -> Face(m, m in log.moods) { change { it.copy(moods = it.moods.toggle(m)) } } }
+        }
 
         Section(R.string.symptoms)
         Chips { Symptom.entries.forEach { s -> Chip("${s.emoji} ${stringResource(s.label)}", s in log.symptoms) { change { it.copy(symptoms = it.symptoms.toggle(s)) } } } }
 
-        Section(R.string.measurements)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            NumberField(d, R.string.temperature, "°C", log.temperature, 2, 34.0..43.0, Modifier.weight(1f)) { v -> change { it.copy(temperature = v) } }
-            NumberField(d, R.string.weight, "kg", log.weight, 1, 20.0..400.0, Modifier.weight(1f)) { v -> change { it.copy(weight = v) } }
-        }
-
         Section(R.string.note)
         OutlinedTextField(log.note, { t -> change { it.copy(note = t) } }, Modifier.fillMaxWidth(), minLines = 2,
             shape = RoundedCornerShape(14.dp), keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences))
+        Spacer(Modifier.height(12.dp))
+        NumberField(d, R.string.weight, "kg", log.weight, 1, 20.0..400.0, Modifier.fillMaxWidth()) { v -> change { it.copy(weight = v) } }
         Spacer(Modifier.height(16.dp))
         Button(onClose, Modifier.fillMaxWidth().height(48.dp)) { Text(stringResource(R.string.done), fontSize = 16.sp) }
     }
@@ -118,7 +117,42 @@ private fun PeriodButtons(d: LocalDate, c: Cycles) {
 }
 
 @Composable
-fun Section(title: Int) = Text(stringResource(title), Modifier.padding(top = 16.dp, bottom = 8.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+fun Section(title: Int, value: String = "") = Row(Modifier.padding(top = 12.dp, bottom = 6.dp)) {
+    Text(stringResource(title), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+    if (value.isNotEmpty()) Text(": $value", color = InkSoft, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+/** A mood as just its face, so all of them fit in one row. The names of the chosen ones are in the heading. */
+@Composable
+private fun Face(m: Mood, on: Boolean, onClick: () -> Unit) {
+    val name = stringResource(m.label)
+    Box(
+        Modifier.size(42.dp).clip(CircleShape).background(if (on) LocalPalette.current.bar else LocalPalette.current.head)
+            .border(1.5.dp, if (on) LocalPalette.current.accent else Color.Transparent, CircleShape)
+            .clickable(role = Role.Checkbox, onClick = onClick).semantics { selected = on; contentDescription = name }, Alignment.Center,
+    ) { FixedText { Text(m.emoji, fontSize = 21.sp) } }
+}
+
+private const val STEP = .05
+
+/** Type it, or tap − and +. The first tap fills in the last measured value, which is usually very close. */
+@Composable
+private fun TemperatureField(d: LocalDate, value: Double?, onChange: (Double?) -> Unit) {
+    val range = 34.0..43.0
+    val start = remember(d, Store.data.logs) {
+        Store.data.logs.entries.filter { it.key < d && it.value.temperature != null }.maxByOrNull { it.key }?.value?.temperature ?: 36.6
+    }
+    var taps by remember(d) { mutableIntStateOf(0) } // a tap replaces the typed text
+    val step = { by: Double ->
+        onChange(if (value == null) start else (Math.round((value + by) * 100) / 100.0).coerceIn(range))
+        taps++
+    }
+    Row(Modifier.padding(top = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        FilledTonalIconButton({ step(-STEP) }, Modifier.size(48.dp)) { Glyph(Glyphs.Minus, stringResource(R.string.less), Modifier.size(22.dp)) }
+        key(taps) { NumberField(d, R.string.temperature, "°C", value, 2, range, Modifier.weight(1f), start.show(2), onChange) }
+        FilledTonalIconButton({ step(STEP) }, Modifier.size(48.dp)) { Glyph(Glyphs.Plus, stringResource(R.string.more), Modifier.size(22.dp)) }
+    }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -135,7 +169,7 @@ fun Chip(text: String, on: Boolean, color: Color = LocalPalette.current.bar, onC
 
 /** Saves only sensible values; anything else is shown as an error and not saved. */
 @Composable
-private fun NumberField(d: LocalDate, label: Int, unit: String, value: Double?, decimals: Int, range: ClosedFloatingPointRange<Double>, modifier: Modifier, onChange: (Double?) -> Unit) {
+private fun NumberField(d: LocalDate, label: Int, unit: String, value: Double?, decimals: Int, range: ClosedFloatingPointRange<Double>, modifier: Modifier, hint: String? = null, onChange: (Double?) -> Unit) {
     var text by remember(d) { mutableStateOf(value?.show(decimals) ?: "") }
     val number = text.replace(',', '.').toDoubleOrNull()
     val bad = text.isNotBlank() && (number == null || number !in range)
@@ -143,7 +177,8 @@ private fun NumberField(d: LocalDate, label: Int, unit: String, value: Double?, 
         text = it.take(6)
         val n = text.replace(',', '.').toDoubleOrNull()
         if (text.isBlank()) onChange(null) else if (n != null && n in range) onChange(n)
-    }, modifier, label = { Text(stringResource(label), maxLines = 1) }, suffix = { Text(unit) }, isError = bad, singleLine = true,
+    }, modifier, label = { Text(stringResource(label), maxLines = 1) }, suffix = { Text(unit) },
+        placeholder = hint?.let { { Text(it, color = InkSoft.copy(alpha = .6f)) } }, isError = bad, singleLine = true,
         supportingText = if (bad) ({ Text("${range.start.toInt()}–${range.endInclusive.toInt()}") }) else null,
         shape = RoundedCornerShape(14.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
 }
