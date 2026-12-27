@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,7 +50,7 @@ sealed interface Panel {
 /** Where the user is. Survives rotation; holds nothing that needs saving. */
 class Ui : ViewModel() {
     var tab by mutableStateOf(Tab.HOME)
-    var day by mutableStateOf<LocalDate?>(null) // open day sheet
+    var day by mutableStateOf<LocalDate?>(null) // open day page
     var panel by mutableStateOf<Panel?>(null)
     var unlocked by mutableStateOf(false)
     var months: LazyListState? = null
@@ -86,6 +87,15 @@ class Actions(
 
 @Composable
 private fun Main(ui: Ui, cycles: Cycles, actions: Actions) {
+    val pages = rememberSaveableStateHolder() // keeps the scroll position under an open day
+    val day = ui.day
+    if (day != null) DayPage(day, cycles, { ui.day = it }) { ui.day = null }
+    else pages.SaveableStateProvider("pages") { Pages(ui, cycles, actions) }
+    Panels(ui, cycles)
+}
+
+@Composable
+private fun Pages(ui: Ui, cycles: Cycles, actions: Actions) {
     BackHandler(ui.tab != Tab.HOME) { ui.tab = Tab.HOME }
 
     Column(Modifier.fillMaxSize().background(Color.White)) {
@@ -100,8 +110,6 @@ private fun Main(ui: Ui, cycles: Cycles, actions: Actions) {
         }
         BottomBar(ui)
     }
-    ui.day?.let { DaySheet(it, cycles, { d -> ui.day = d }) { ui.day = null } }
-    Panels(ui, cycles)
 }
 
 @Composable

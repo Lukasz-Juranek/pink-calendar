@@ -33,6 +33,14 @@ class PagesTest : Screens() {
         rule.onNodeWithContentDescription("Edytuj ten dzień", useUnmergedTree = true).performClick()
         rule.onNodeWithText("Krwawienie").assertExists()
         assertEquals(today, ui.day)
+        rule.onNodeWithContentDescription("25 grudnia").performClick()
+        assertEquals(today.minusDays(2), ui.day)
+        rule.onNodeWithContentDescription("Poprzedni").performClick()
+        assertEquals(today.minusDays(9), ui.day)
+        rule.onNodeWithText("Dziś").performClick()
+        assertEquals(today, ui.day)
+        rule.onNodeWithContentDescription("Wstecz").performClick()
+        rule.onNodeWithText("Kalendarz").assertIsDisplayed()
     }
 
     @Test fun startButtonRecordsAPeriod() {

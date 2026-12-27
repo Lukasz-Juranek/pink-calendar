@@ -5,6 +5,10 @@
     <string name="tab_calendar">Kalendarz</string>
     <string name="tab_overview">Przegląd</string>
     <string name="tab_settings">Ustawienia</string>
+    <string name="back">Wstecz</string>
+    <string name="save_value">Zapisz %1$s</string>
+    <string name="clear_value">Wyczyść</string>
+    <string name="clear_day_question">Usunąć wpisy z tego dnia? Okres pozostanie bez zmian.</string>
     <string name="previous">Poprzedni</string>
     <string name="next">Następny</string>
     <string name="more">Więcej</string>
@@ -30,7 +34,6 @@
     <string name="no_period_yet">Nie ma jeszcze żadnego okresu. Zaznacz pierwszy dzień ostatniego, aby zobaczyć prognozy.</string>
     <string name="stale">Od dawna nie zapisano okresu. Zaznacz ostatni, aby znów zobaczyć prognozy.</string>
     <string name="chance">Prawdopodobieństwo zajścia w ciążę: %1$s</string>
-    <string name="chance_short">prawdop. ciąży: %1$s</string>
     <string name="chance_low">niskie</string>
     <string name="chance_medium">średnie</string>
     <string name="chance_high">wysokie</string>

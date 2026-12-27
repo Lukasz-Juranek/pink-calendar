@@ -47,6 +47,7 @@ class StatesTest : Screens() {
         Store.settings { it.copy(palette = 1) }
         show { App(ui, Actions()) }
         save("25-small-home")
+        ui.day = today; save("29-small-day"); ui.day = null
         rule.onNodeWithText("Calendar").performClick(); save("26-small-calendar")
         rule.onNodeWithText("Overview").performClick(); save("27-small-overview")
         rule.onNodeWithText("Settings").performClick(); save("28-small-settings")

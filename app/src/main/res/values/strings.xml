@@ -5,6 +5,10 @@
     <string name="tab_calendar">Calendar</string>
     <string name="tab_overview">Overview</string>
     <string name="tab_settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="save_value">Save %1$s</string>
+    <string name="clear_value">Clear</string>
+    <string name="clear_day_question">Delete what is written down for this day? The period stays as it is.</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="more">More</string>
@@ -30,7 +34,6 @@
     <string name="no_period_yet">No period recorded yet. Mark the first day of your last one to see estimates.</string>
     <string name="stale">No period recorded for a long time. Mark the last one to see estimates again.</string>
     <string name="chance">Chance of pregnancy: %1$s</string>
-    <string name="chance_short">chance of pregnancy: %1$s</string>
     <string name="chance_low">low</string>
     <string name="chance_medium">medium</string>
     <string name="chance_high">high</string>

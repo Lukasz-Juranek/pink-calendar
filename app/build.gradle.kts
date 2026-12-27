@@ -69,7 +69,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         // Test classes run side by side; screenshots go to build/screens.
         unitTests.all {
-            it.maxParallelForks = 2
+            it.maxParallelForks = 3
             it.maxHeapSize = "768m"
             it.dependsOn(copyRobolectricImages)
             it.systemProperty("robolectric.offline", "true")

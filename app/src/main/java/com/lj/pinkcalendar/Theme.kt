@@ -54,9 +54,9 @@ private val Type = Typography().run { copy(bodyLarge = bodyLarge.copy(letterSpac
 
 /** For drawings with text inside, which have no room to grow with the phone's font size. */
 @Composable
-fun FixedText(content: @Composable () -> Unit) {
+fun FixedText(max: Float = 1f, content: @Composable () -> Unit) {
     val d = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, 1f)), content = content)
+    CompositionLocalProvider(LocalDensity provides Density(d.density, minOf(d.fontScale, max)), content = content)
 }
 
 @Composable
