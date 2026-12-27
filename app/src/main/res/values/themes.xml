@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pink">#FFE0939D</color>
+    <color name="pink_light">#FFF9E8EC</color>
+    <style name="Theme.PinkCalendar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pink_light</item>
+        <item name="android:statusBarColor">@color/pink</item>
+        <item name="android:navigationBarColor">@color/pink_light</item>
+    </style>
+</resources>

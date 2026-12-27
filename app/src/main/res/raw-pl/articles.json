@@ -1,0 +1,92 @@
+[
+  {
+    "id": "phases",
+    "emoji": "🌗",
+    "title": "Cztery fazy cyklu",
+    "text": [
+      "Cykl trwa od pierwszego dnia jednego okresu do dnia przed następnym. U dorosłych to zwykle 21–35 dni, a różnice kilku dni między miesiącami są normalne.",
+      "Okres: złuszcza się błona śluzowa macicy. Krwawienie trwa zwykle 2–7 dni i często jest najobfitsze na początku.",
+      "Faza folikularna: w jajnikach dojrzewają pęcherzyki i rośnie poziom estrogenów. Wiele osób ma wtedy więcej energii.",
+      "Owulacja: jajnik uwalnia komórkę jajową, zwykle 12–16 dni przed następnym okresem. Tylko dni w okolicach owulacji mogą prowadzić do ciąży.",
+      "Faza lutealna: progesteron przygotowuje macicę na ewentualną ciążę. Jeśli do niej nie dojdzie, poziom hormonów spada i zaczyna się kolejny okres."
+    ]
+  },
+  {
+    "id": "fertile",
+    "emoji": "🌸",
+    "title": "Czym są dni płodne?",
+    "text": [
+      "Plemniki mogą przeżyć w organizmie do około 5 dni, a komórka jajowa najwyżej około doby. Dlatego okno płodne to mniej więcej pięć dni przed owulacją i sam dzień owulacji.",
+      "Aplikacja przyjmuje, że owulacja wypada 14 dni przed spodziewanym okresem. W rzeczywistości może przyjść wcześniej lub później, nawet przy regularnych cyklach.",
+      "Pomóc mogą inne sygnały: przed owulacją pojawia się przejrzysta, rozciągliwa wydzielina, a po niej temperatura ciała lekko rośnie.",
+      "Sam kalendarz nie jest skuteczną metodą antykoncepcji. Jeśli chcesz uniknąć ciąży, porozmawiaj z lekarzem o metodach odpowiednich dla Ciebie."
+    ]
+  },
+  {
+    "id": "cramps",
+    "emoji": "♨️",
+    "title": "Jak złagodzić bóle miesiączkowe",
+    "text": [
+      "Skurcze pojawiają się, bo macica się kurczy, aby złuszczyć błonę śluzową. Zwykle są najsilniejsze przez pierwsze dwa dni.",
+      "Wielu osobom pomaga ciepło: termofor owinięty ręcznikiem, plaster rozgrzewający lub ciepła kąpiel. Dobrze działa też spokojny ruch, np. spacer lub rozciąganie.",
+      "Na skurcze często pomagają popularne leki przeciwbólowe, np. ibuprofen. Stosuj je zgodnie z ulotką, a przy innych chorobach, innych lekach lub możliwej ciąży najpierw zapytaj farmaceutę.",
+      "Bólu, który uniemożliwia codzienne zajęcia, z miesiąca na miesiąc się nasila lub nie ustępuje po lekach, nie trzeba znosić. Zgłoś się do lekarza, bo przyczyna może być uleczalna, np. endometrioza."
+    ]
+  },
+  {
+    "id": "pms",
+    "emoji": "🌙",
+    "title": "Dni przed okresem",
+    "text": [
+      "W ciągu tygodnia lub dwóch przed okresem wiele osób zauważa wzdęcia, tkliwość piersi, zmęczenie, zachcianki lub wahania nastroju. Razem nazywa się to zespołem napięcia przedmiesiączkowego (PMS).",
+      "Regularny sen, ruch i posiłki często łagodzą te objawy. Niektórym pomaga ograniczenie kofeiny, alkoholu i soli.",
+      "Zapisywanie objawów przez dwa lub trzy cykle pokaże, czy naprawdę są związane z cyklem. Takie notatki przydadzą się też podczas wizyty u lekarza.",
+      "Jeśli obniżony nastrój, lęk lub złość przed okresem poważnie utrudniają życie, porozmawiaj z lekarzem. Istnieje skuteczne leczenie. Jeśli pojawiają się myśli o zrobieniu sobie krzywdy, szukaj pomocy od razu."
+    ]
+  },
+  {
+    "id": "irregular",
+    "emoji": "🔀",
+    "title": "Spóźniony lub nieregularny okres",
+    "text": [
+      "Kilkudniowe opóźnienie jest częste. Okres mogą przesunąć stres, choroba, podróż, zmiana wagi, intensywny trening i niektóre leki.",
+      "Jeśli doszło do współżycia, a okres się spóźnia, zrób test ciążowy. Testy są wiarygodne od pierwszego dnia spóźniającego się okresu.",
+      "Nieregularne cykle są też typowe w pierwszych latach miesiączkowania i w latach poprzedzających menopauzę.",
+      "Zgłoś się do lekarza, jeśli okresu nie ma od trzech miesięcy, cykle są często krótsze niż 21 lub dłuższe niż 35 dni albo regularny dotąd cykl nagle się zmienia."
+    ]
+  },
+  {
+    "id": "temperature",
+    "emoji": "🌡️",
+    "title": "Mierzenie temperatury",
+    "text": [
+      "Po owulacji temperatura ciała w spoczynku rośnie o około 0,2–0,5 °C i pozostaje wyższa do następnego okresu. Wykres może pokazać, że owulacja prawdopodobnie już była.",
+      "Mierz temperaturę zaraz po przebudzeniu, przed wstaniem z łóżka, o podobnej porze i zawsze w ten sam sposób. Najlepszy jest termometr z dwoma miejscami po przecinku.",
+      "Wynik mogą zaburzyć choroba, krótka noc, alkohol lub inna pora pomiaru. W takie dni dodaj notatkę.",
+      "Temperatura rośnie dopiero po owulacji, więc sama nie ostrzeże przed zbliżającymi się dniami płodnymi."
+    ]
+  },
+  {
+    "id": "hygiene",
+    "emoji": "🧺",
+    "title": "Podpaski, tampony, kubeczki",
+    "text": [
+      "Nie ma jednego najlepszego produktu. Podpaski, tampony, kubeczki i bielizna menstruacyjna są w porządku i można je łączyć podczas jednego okresu.",
+      "Podpaski zmieniaj co kilka godzin. Tampony zmieniaj co 4–8 godzin i wybieraj najmniejszą wystarczającą chłonność. Kubeczek opróżniaj zgodnie z instrukcją, zwykle co najmniej co 12 godzin.",
+      "Myj ręce przed zmianą i po niej. Z zewnątrz wystarczy czysta woda, a pochwy nie trzeba myć w środku.",
+      "Nagła wysoka gorączka, wysypka, wymioty lub omdlenie podczas używania tamponu albo kubeczka mogą oznaczać zespół wstrząsu toksycznego. Jest rzadki, ale groźny: wyjmij produkt i wezwij pomoc."
+    ]
+  },
+  {
+    "id": "doctor",
+    "emoji": "🩺",
+    "title": "Kiedy iść do lekarza",
+    "text": [
+      "Większość różnic między cyklami jest niegroźna. Niektóre rzeczy warto jednak sprawdzić.",
+      "Umów wizytę, jeśli okres trwa dłużej niż 7–8 dni, krwawisz między okresami lub po współżyciu, ból utrudnia codzienne życie albo okresu nie ma od trzech miesięcy.",
+      "Szukaj pomocy szybko, jeśli przez kilka godzin z rzędu co godzinę przemaka podpaska lub tampon, robi Ci się słabo albo masz silny ból po jednej stronie brzucha, zwłaszcza gdy możliwa jest ciąża.",
+      "Każde krwawienie po menopauzie powinien ocenić lekarz.",
+      "Weź ze sobą swoje zapisy. Długości cykli i objawy znajdziesz w tej aplikacji w zakładce Przegląd."
+    ]
+  }
+]
