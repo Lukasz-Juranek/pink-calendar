@@ -8,10 +8,13 @@ plugins {
 val signingStore = System.getenv("SIGNING_STORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
 
 // Robolectric's own downloader is refused on CI runners, so Gradle fetches its Android image and the tests run offline.
-// The versions must match the Robolectric release (see below).
-val robolectricImages: Configuration by configurations.creating
+// The versions must match the Robolectric release. 14 runs the tests (sdk in robolectric.properties); 15 is compileSdk,
+// which it reads the app's resources with. Each is resolved on its own: together, Gradle would keep only the newest.
+val robolectricImages = listOf("14-robolectric-10818077-i7", "15-robolectric-12650502-i7").map {
+    configurations.detachedConfiguration(dependencies.create("org.robolectric:android-all-instrumented:$it")).apply { isTransitive = false }
+}
 val robolectricDir = layout.buildDirectory.dir("robolectric")
-val copyRobolectricImages by tasks.registering(Copy::class) {
+val copyRobolectricImages by tasks.registering(Sync::class) {
     from(robolectricImages)
     into(robolectricDir)
 }
@@ -88,9 +91,6 @@ dependencies {
     testImplementation(composeBom)
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
-    // 14 runs the tests (sdk in robolectric.properties); 15 is compileSdk, which it reads the app's resources with.
-    for (image in listOf("14-robolectric-10818077-i7", "15-robolectric-12650502-i7"))
-        robolectricImages("org.robolectric:android-all-instrumented:$image") { isTransitive = false }
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

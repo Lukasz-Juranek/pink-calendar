@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          # 21, not 17: Robolectric needs it for Android 15 (compileSdk 35) in the tests.
+          # The same as on the development computer.
           java-version: 21
 
       # v5, not v6: v6's caching component needs accepting Gradle's commercial terms.
@@ -41,13 +41,17 @@ jobs:
         run: |
           # Retried: GitHub/Gradle downloads sometimes fail with 5xx errors.
           for attempt in 1 2 3; do
-            gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon && break
+            gradle assembleRelease bundleRelease copyRobolectricImages compileDebugUnitTestKotlin --no-daemon && break
             [ "$attempt" = 3 ] && exit 1
             echo "Build failed, retrying in 30 s"; sleep 30
           done
           mv app/build/outputs/apk/release/app-release.apk PinkCalendar.apk
           # The bundle is what Google Play takes; the APK is for installing straight from Releases.
           mv app/build/outputs/bundle/release/app-release.aab PinkCalendar.aab
+
+      # Not retried: everything is downloaded by now, so a failure here is a real one.
+      - name: Test
+        run: gradle testDebugUnitTest --no-daemon
 
       # Screenshots of every screen, drawn by the tests: a quick look without installing.
       - uses: actions/upload-artifact@v7
